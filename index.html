@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reimagining African Cities of the Future</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 5%;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+
+        nav.scrolled {
+            background: rgba(15, 12, 41, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Carousel Section */
+        .hero {
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .carousel-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .carousel-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            animation: kenBurns 15s ease-in-out infinite alternate;
+        }
+
+        @keyframes kenBurns {
+            0% {
+                transform: scale(1);
+            }
+            100% {
+                transform: scale(1.1);
+            }
+        }
+
+        .carousel-slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(240, 147, 251, 0.4) 0%, rgba(245, 87, 108, 0.4) 50%, rgba(15, 12, 41, 0.6) 100%);
+            z-index: 1;
+        }
+
+        .carousel-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 2;
+            width: 90%;
+            max-width: 900px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff 0%, #f093fb 50%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+            text-shadow: 0 4px 20px rgba(240, 147, 251, 0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: #ffffff;
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            line-height: 1.6;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(245, 87, 108, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .hero-cta:hover::before {
+            left: 100%;
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(245, 87, 108, 0.6);
+        }
+
+        /* Carousel Navigation */
+        .carousel-arrows {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            transform: translateY(-50%);
+            display: flex;
+            justify-content: space-between;
+            padding: 0 2rem;
+            z-index: 3;
+        }
+
+        .carousel-arrow {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .carousel-arrow:hover {
+            background: rgba(245, 87, 108, 0.8);
+            border-color: #f5576c;
+            transform: scale(1.1);
+        }
+
+        .carousel-nav {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 1rem;
+            z-index: 3;
+        }
+
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-dot.active {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            width: 40px;
+            border-radius: 10px;
+        }
+
+        /* City Selector */
+        .selector-container {
+            max-width: 600px;
+            margin: -3rem auto 4rem;
+            padding: 0 5%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .selector-glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(240, 147, 251, 0.2);
+            border-radius: 20px;
+            padding: 2.5rem;
+            animation: fadeInUp 1s ease 0.5s backwards;
+        }
+
+        .selector-glass label {
+            display: block;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            color: #ffffff;
+            font-size: 1.2rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .selector-glass select {
+            width: 100%;
+            padding: 1.2rem;
+            border-radius: 15px;
+            border: 2px solid rgba(240, 147, 251, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+            font-size: 1rem;
+            color: #ffffff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .selector-glass select:focus {
+            outline: none;
+            border-color: #f093fb;
+            box-shadow: 0 0 0 3px rgba(240, 147, 251, 0.2);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .selector-glass select option {
+            background: #302b63;
+            color: #ffffff;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            max-width: 1400px;
+            margin: 4rem auto;
+            padding: 0 5%;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .gallery-card {
+            position: relative;
+            border-radius: 25px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            height: 450px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(240, 147, 251, 0.4);
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-card:hover img {
+            transform: scale(1.15) rotate(2deg);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(15, 12, 41, 0.95) 0%, rgba(48, 43, 99, 0.9) 50%, transparent 100%);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            transform: translateY(70%);
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-card:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-overlay h3 {
+            color: #ffffff;
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .gallery-overlay p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* Content Sections */
+        .section {
+            max-width: 1200px;
+            margin: 6rem auto;
+            padding: 0 5%;
+        }
+
+        .section-glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border-radius: 30px;
+            padding: 4rem;
+            margin-bottom: 3rem;
+            transition: all 0.3s ease;
+        }
+
+        .section-glass:hover {
+            border-color: rgba(240, 147, 251, 0.3);
+            box-shadow: 0 8px 32px rgba(240, 147, 251, 0.2);
+        }
+
+        .section-glass h2 {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-glass p {
+            font-size: 1.2rem;
+            line-height: 2;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(15, 12, 41, 0.95);
+            backdrop-filter: blur(20px);
+            border-top: 2px solid rgba(240, 147, 251, 0.2);
+            padding: 3rem 5%;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 6rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                flex-direction: column;
+                background: rgba(15, 12, 41, 0.98);
+                backdrop-filter: blur(20px);
+                padding: 2rem;
+                gap: 1.5rem;
+                transition: left 0.3s ease;
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .section-glass {
+                padding: 2.5rem;
+            }
+
+            .section-glass h2 {
+                font-size: 2rem;
+            }
+
+            .carousel-arrows {
+                padding: 0 1rem;
+            }
+
+            .carousel-arrow {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .selector-glass {
+                padding: 1.5rem;
+            }
+
+            .gallery-card {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">Team FUTURE 2050</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#vision">Vision</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Carousel Section -->
+    <section class="hero" id="home">
+        <div class="carousel-container">
+            <!-- Slide 1 -->
+            <div class="carousel-slide active">
+                <img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=1920&h=1080&fit=crop&q=80" alt="Futuristic African cityscape">
+                <div class="carousel-content">
+                    <h1 class="hero-title">Reimagining African Cities</h1>
+                    <p class="hero-subtitle">Building sustainable, innovative, and inclusive urban futures across the continent</p>
+                    <a href="#gallery" class="hero-cta">Explore the Vision</a>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="carousel-slide">
+                <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=1920&h=1080&fit=crop&q=80" alt="Modern African architecture">
+                <div class="carousel-content">
+                    <h1 class="hero-title">What if Africa Designed Its Own Future?</h1>
+                    <p class="hero-subtitle">Embracing technology and tradition to create smart, sustainable cities</p>
+                    <a href="#about" class="hero-cta">Learn More</a>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="carousel-slide">
+                <img src="https://images.unsplash.com/photo-1514565131-fce0801e5785?w=1920&h=1080&fit=crop&q=80" alt="AI vision of future Africa">
+                <div class="carousel-content">
+                    <h1 class="hero-title">The Future is African</h1>
+                    <p class="hero-subtitle">Harnessing innovation, culture, and community for tomorrow's cities</p>
+                    <a href="#vision" class="hero-cta">Discover Cities</a>
+                </div>
+            </div>
+
+            <!-- Slide 4 -->
+            <div class="carousel-slide">
+                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1920&h=1080&fit=crop&q=80" alt="Green technology city">
+                <div class="carousel-content">
+                    <h1 class="hero-title">Green Technology Integration</h1>
+                    <p class="hero-subtitle">Powering African cities with renewable energy and eco-friendly solutions</p>
+                    <a href="#gallery" class="hero-cta">View Gallery</a>
+                </div>
+            </div>
+
+            <!-- Slide 5 -->
+            <div class="carousel-slide">
+                <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1920&h=1080&fit=crop&q=80" alt="Smart city infrastructure">
+                <div class="carousel-content">
+                    <h1 class="hero-title">Smart Infrastructure 2050</h1>
+                    <p class="hero-subtitle">Connected cities with intelligent systems serving every citizen</p>
+                    <a href="#about" class="hero-cta">Join the Movement</a>
+                </div>
+            </div>
+
+            <!-- Slide 6 -->
+            <div class="carousel-slide">
+                <img src="https://images.unsplash.com/photo-1545486332-9e0999c535b2?w=1920&h=1080&fit=crop&q=80" alt="Coastal development">
+                <div class="carousel-content">
+                    <h1 class="hero-title">Coastal Innovation Hubs</h1>
+                    <p class="hero-subtitle">Transforming African coastlines into centers of trade and technology</p>
+                    <a href="#vision" class="hero-cta">See the Future</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Carousel Navigation -->
+        <div class="carousel-arrows">
+            <button class="carousel-arrow" onclick="previousSlide()" aria-label="Previous slide">←</button>
+            <button class="carousel-arrow" onclick="nextSlide()" aria-label="Next slide">→</button>
+        </div>
+
+        <div class="carousel-nav">
+            <span class="carousel-dot active" onclick="currentSlide(0)"></span>
+            <span class="carousel-dot" onclick="currentSlide(1)"></span>
+            <span class="carousel-dot" onclick="currentSlide(2)"></span>
+            <span class="carousel-dot" onclick="currentSlide(3)"></span>
+            <span class="carousel-dot" onclick="currentSlide(4)"></span>
+            <span class="carousel-dot" onclick="currentSlide(5)"></span>
+        </div>
+    </section>
+
+    <!-- City Selector -->
+    <div class="selector-container">
+        <div class="selector-glass">
+            <label for="citySelect">Select an African City to Explore:</label>
+            <select id="citySelect" onchange="loadCity(this.value)">
+                <option value="">Choose a city...</option>
+                <option value="lagos">Lagos, Nigeria</option>
+                <option value="nairobi">Nairobi, Kenya</option>
+                <option value="cairo">Cairo, Egypt</option>
+                <option value="johannesburg">Johannesburg, South Africa</option>
+                <option value="accra">Accra, Ghana</option>
+                <option value="dakar">Dakar, Senegal</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="gallery-grid">
+            <div class="gallery-card reveal">
+                <img src="https://images.unsplash.com/photo-1523961131990-5ea7c61b2107?w=800&h=600&fit=crop&q=80" alt="Modern African architecture">
+                <div class="gallery-overlay">
+                    <h3>Smart Architecture</h3>
+                    <p>Blending traditional African design with cutting-edge sustainable technology</p>
+                </div>
+            </div>
+
+            <div class="gallery-card reveal">
+                <img src="https://images.unsplash.com/photo-1582562124811-c09040d0a901?w=800&h=600&fit=crop&q=80" alt="Green urban spaces">
+                <div class="gallery-overlay">
+                    <h3>Urban Green Spaces</h3>
+                    <p>Integrating nature into city design for healthier, happier communities</p>
+                </div>
+            </div>
+
+            <div class="gallery-card reveal">
+                <img src="https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?w=800&h=600&fit=crop&q=80" alt="Transportation systems">
+                <div class="gallery-overlay">
+                    <h3>Smart Transportation</h3>
+                    <p>Revolutionary transit systems connecting communities efficiently</p>
+                </div>
+            </div>
+
+            <div class="gallery-card reveal">
+                <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&h=600&fit=crop&q=80" alt="Energy infrastructure">
+                <div class="gallery-overlay">
+                    <h3>Renewable Energy</h3>
+                    <p>Powering cities with solar, wind, and innovative clean energy</p>
+                </div>
+            </div>
+
+            <div class="gallery-card reveal">
+                <img src="https://images.unsplash.com/photo-1560179707-f14e90ef3623?w=800&h=600&fit=crop&q=80" alt="Community centers">
+                <div class="gallery-overlay">
+                    <h3>Community Innovation</h3>
+                    <p>Spaces designed for collaboration, culture, and creativity</p>
+                </div>
+            </div>
+
+            <div class="gallery-card reveal">
+                <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=800&h=600&fit=crop&q=80" alt="Tech hubs">
+                <div class="gallery-overlay">
+                    <h3>Technology Hubs</h3>
+                    <p>Fostering innovation and entrepreneurship across the continent</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="section-glass reveal">
+            <h2>Our Vision for Africa 2050</h2>
+            <p>Africa's future cities will be built on principles of sustainability, innovation, and inclusivity. By 2050, we envision urban centers that harmonize technology with tradition, creating spaces where communities thrive while respecting the environment.</p>
+            <p>Our cities will feature smart infrastructure powered by renewable energy, efficient public transportation systems, and green spaces that promote health and wellbeing. They will be designed to celebrate African culture while embracing global innovation.</p>
+        </div>
+    </section>
+
+    <!-- Vision Section -->
+    <section class="section" id="vision">
+        <div class="section-glass reveal">
+            <h2>Key Pillars of Future African Cities</h2>
+            <p><strong>Sustainability:</strong> Every building, road, and system designed with environmental impact in mind, utilizing renewable energy and circular economy principles.</p>
+            <p><strong>Connectivity:</strong> High-speed internet and smart infrastructure connecting people, services, and opportunities across urban and rural areas.</p>
+            <p><strong>Inclusivity:</strong> Cities designed for everyone, with accessible spaces, affordable housing, and equitable access to resources and opportunities.</p>
+            <p><strong>Innovation:</strong> Technology hubs and maker spaces fostering entrepreneurship, creativity, and solutions to local and global challenges.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Team FUTURE 2050. Building Africa's Tomorrow, Today.</p>
+    </footer>
+
+    <script>
+        // Carousel functionality
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const dots = document.querySelectorAll('.carousel-dot');
+        let autoSlideInterval;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active');
+                dots[i].classList.remove('active');
+            });
+
+            if (index >= slides.length) {
+                currentSlideIndex = 0;
+            } else if (index < 0) {
+                currentSlideIndex = slides.length - 1;
+            } else {
+                currentSlideIndex = index;
+            }
+
+            slides[currentSlideIndex].classList.add('active');
+            dots[currentSlideIndex].classList.add('active');
+        }
+
+        function nextSlide() {
+            showSlide(currentSlideIndex + 1);
+            resetAutoSlide();
+        }
+
+        function previousSlide() {
+            showSlide(currentSlideIndex - 1);
+            resetAutoSlide();
+        }
+
+        function currentSlide(index) {
+            showSlide(index);
+            resetAutoSlide();
+        }
+
+        function autoSlide() {
+            nextSlide();
+        }
+
+        function resetAutoSlide() {
+            clearInterval(autoSlideInterval);
+            autoSlideInterval = setInterval(autoSlide, 5000);
+        }
+
+        // Start auto-sliding
+        autoSlideInterval = setInterval(autoSlide, 5000);
+
+        // Hamburger menu
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll reveal animation
+        function reveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    element.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', reveal);
+        reveal(); // Initial check
+
+        // City selector
+        function loadCity(city) {
+            if (!city) return;
+            
+            const cityData = {
+                lagos: {
+                    name: "Lagos, Nigeria",
+                    description: "Africa's largest megacity reimagined as a sustainable coastal innovation hub"
+                },
+                nairobi: {
+                    name: "Nairobi, Kenya",
+                    description: "Green city of the future with smart wildlife corridors and tech innovation"
+                },
+                cairo: {
+                    name: "Cairo, Egypt",
+                    description: "Ancient heritage meets futuristic design along the Nile"
+                },
+                johannesburg: {
+                    name: "Johannesburg, South Africa",
+                    description: "Mining city transformed into a renewable energy powerhouse"
+                },
+                accra: {
+                    name: "Accra, Ghana",
+                    description: "West Africa's digital gateway and smart trade center"
+                },
+                dakar: {
+                    name: "Dakar, Senegal",
+                    description: "Atlantic hub of culture, innovation, and sustainable development"
+                }
+            };
+
+            if (cityData[city]) {
+                alert(`Exploring ${cityData[city].name}\n\n${cityData[city].description}`);
+            }
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    navLinks.classList.remove('active');
+                    hamburger.classList.remove('active');
+                }
+            });
+        });
+
+        // Add parallax effect to hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero && scrolled < window.innerHeight) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+
+        // Keyboard navigation for carousel
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                previousSlide();
+            } else if (e.key === 'ArrowRight') {
+                nextSlide();
+            }
+        });
+
+        // Pause carousel on hover
+        const carouselContainer = document.querySelector('.carousel-container');
+        carouselContainer.addEventListener('mouseenter', () => {
+            clearInterval(autoSlideInterval);
+        });
+
+        carouselContainer.addEventListener('mouseleave', () => {
+            resetAutoSlide();
+        });
+    </script>
+</body>
+</html>
